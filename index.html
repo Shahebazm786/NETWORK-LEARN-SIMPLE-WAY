@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="en" data-theme="dark">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#07131b">
+  <meta name="description" content="An interactive field guide to computer networking: OSI, IP, subnetting, routing, topology, security and AI operations.">
+  <title>Network Atlas — Learn how networks work</title>
+  <link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/app.js" defer></script>
+</head>
+<body>
+  <a class="skipLink" href="#main">Skip to learning content</a>
+  <header class="siteHeader">
+    <a class="brand" href="#home" aria-label="Network Atlas home">
+      <img src="assets/logo.svg" width="38" height="38" alt="">
+      <span class="brandText"><strong>NETWORK<span>LEARN-SIMPLE-WAY</span></strong><small>CREATED BY SHAHEBAZ</small></span>
+    </a>
+    <button class="menuToggle" id="menuToggle" type="button" aria-label="Open navigation" aria-expanded="false" aria-controls="topNav"><span></span><span></span></button>
+    <nav class="topNav" id="topNav" aria-label="Main navigation">
+      <a href="#journey">Learning path</a>
+      <a href="#explorer">OSI model</a>
+      <a href="#addressing">IP & subnetting</a>
+      <a href="#topologies">Topologies</a>
+      <a href="#aiops">AI operations</a>
+    </nav>
+    <div class="headerActions">
+      <span class="livePill"><i></i> INTERACTIVE GUIDE</span>
+      <div class="playbackControls" role="group" aria-label="Guided lesson playback">
+        <button class="controlButton" id="prev" type="button" title="Previous lesson" aria-label="Previous lesson">‹</button>
+        <button class="playButton" id="play" type="button" aria-pressed="true">Pause</button>
+        <button class="controlButton" id="next" type="button" title="Next lesson" aria-label="Next lesson">›</button>
+        <button class="resetButton" id="reset" type="button" title="Reset to first lesson">Reset</button>
+      </div>
+      <button class="iconButton themeButton" id="themeToggle" type="button" aria-label="Switch to light theme" title="Toggle light and dark theme"><span aria-hidden="true">☼</span></button>
+    </div>
+    <div class="playbackBar" aria-hidden="true"><i id="playbackFill"></i></div>
+  </header>
+
+  <main id="main">
+    <section class="hero" id="home" aria-labelledby="heroTitle">
+      <div class="heroTexture" aria-hidden="true"></div>
+      <div class="heroInner">
+        <div class="heroCopy">
+          <p class="eyebrow"><span class="eyebrowLine"></span> A HANDS-ON NETWORKING FIELD GUIDE</p>
+          <h1 id="heroTitle">See the network.<br><em>Understand the signal.</em></h1>
+          <p class="heroLead">Follow a request from the first click to the server response. Learn the layers, addresses, routes and decisions that make the internet work.</p>
+          <div class="heroActions">
+            <a class="buttonPrimary" href="#journey">Start the guided tour <span aria-hidden="true">→</span></a>
+            <a class="buttonQuiet" href="#explorer">Explore the OSI stack <span aria-hidden="true">↓</span></a>
+          </div>
+          <div class="heroMetrics" aria-label="Guide contents">
+            <div><b>14</b><span>guided lessons</span></div>
+            <div><b>7</b><span>OSI layers</span></div>
+            <div><b>7</b><span>interactive tools</span></div>
+          </div>
+        </div>
+        <div class="heroVisual" aria-label="Abstract network route from client to service">
+          <div class="visualTopline"><span>NETWORK / 001</span><span class="signal"><i></i> LINK ACTIVE</span></div>
+          <svg class="heroSvg" viewBox="0 0 620 380" role="img" aria-labelledby="heroSvgTitle heroSvgDesc">
+            <title id="heroSvgTitle">A request moving across a network</title>
+            <desc id="heroSvgDesc">Client, router, internet and server nodes connected by a glowing cyan path.</desc>
+            <defs>
+              <linearGradient id="heroGradient" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#45e2d0"/><stop offset="1" stop-color="#67a5ff"/></linearGradient>
+              <filter id="heroGlow"><feGaussianBlur stdDeviation="4" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+            </defs>
+            <g class="heroMesh" fill="none">
+              <path d="M90 175 203 86 320 147 435 73 533 151M90 175 193 280 320 147 404 286 533 151M203 86 193 280M435 73 404 286M90 175 320 147 533 151"/>
+              <path class="heroRoute" d="M90 175 203 86 320 147 435 73 533 151"/>
+            </g>
+            <g class="heroNode" transform="translate(90 175)"><circle r="23"/><circle class="core" r="7"/><text y="48">CLIENT</text></g>
+            <g class="heroNode" transform="translate(203 86)"><circle r="19"/><path d="M-8 0h16M0-8v16"/><text y="43">EDGE</text></g>
+            <g class="heroNode" transform="translate(320 147)"><circle r="22"/><path d="M-9-6h18M-9 0h18M-9 6h18"/><text y="48">ROUTE</text></g>
+            <g class="heroNode" transform="translate(435 73)"><circle r="18"/><path d="M-7 7V-3h14V7M-5-3v-5h10v5"/><text y="42">GATEWAY</text></g>
+            <g class="heroNode" transform="translate(533 151)"><circle r="23"/><path d="M-9-8h18v16h-18zM-5-4h10M-5 0h10M-5 4h6"/><text y="48">SERVICE</text></g>
+            <circle class="heroPacket" r="5"><animateMotion dur="5s" repeatCount="indefinite" path="M90 175 203 86 320 147 435 73 533 151"/></circle>
+            <g class="heroAnnotation"><path d="M320 174v44h75"/><text x="402" y="222">A PACKET IS A JOURNEY</text></g>
+          </svg>
+          <div class="visualFoot"><span>LATENCY <b>18 ms</b></span><span>HOPS <b>04</b></span><span>PROTOCOL <b>TCP/IP</b></span></div>
+          <span class="visualIndex">FIG. 01 — ROUTE TRACE</span>
+        </div>
+      </div>
+      <div class="heroBottom"><span>DESIGNED FOR CURIOUS ENGINEERS</span><span>FOUNDATIONS → FIELD PRACTICE</span><span>SCROLL TO BEGIN&nbsp; ↓</span></div>
+    </section>
+
+    <section class="section journeySection" id="journey" aria-labelledby="journeyTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">01</span> THE GUIDED TOUR</p><h2 id="journeyTitle">One request. <em>Every layer.</em></h2></div>
+        <div class="sectionIntro"><p>Move through the same path a real request takes. Pause anywhere, inspect the technical view, and use the lesson rail to jump ahead.</p><span class="sourceNote">14 STEPS · SELF-PACED OR AUTO-PLAY</span></div>
+      </div>
+      <div class="lessonShell">
+        <aside class="stepRail" aria-label="Guided lessons">
+          <div class="railHead"><span>LEARNING PATH</span><span id="pathCount">01 / 14</span></div>
+          <ol id="steps" class="stepList"></ol>
+          <div class="railFoot"><span class="railDot"></span><span>YOUR PROGRESS</span><b id="progressLabel">01 of 14</b></div>
+        </aside>
+        <div class="lessonMain">
+          <section class="diagramPanel" aria-labelledby="diagramHeading">
+            <div class="panelTopline"><div><span class="sectionNo">LIVE MAP</span><h3 id="diagramHeading">Request path visualization</h3></div><span class="diagramStatus"><i></i><span id="diagramState">PACKET READY</span></span></div>
+            <div class="diagramScroll">
+              <svg id="networkSvg" viewBox="0 0 1120 390" role="img" aria-labelledby="networkTitle networkDesc">
+                <title id="networkTitle">Network request path diagram</title>
+                <desc id="networkDesc">A browser sends a request through access, routing and security devices to a server.</desc>
+                <defs>
+                  <linearGradient id="routeGradient" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#35d5c2"/><stop offset="1" stop-color="#58a8ff"/></linearGradient>
+                  <filter id="nodeGlow"><feGaussianBlur stdDeviation="5" result="blur"/><feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+                </defs>
+                <g class="svgGrid" aria-hidden="true"></g>
+                <path class="wire" d="M196 174H282M410 174H475M603 174H670M798 174H884M539 220V286M948 220V286"/>
+                <path class="wire wireSecondary" d="M539 286H948"/>
+                <path id="packetPath" class="packetRoute" d="M196 174H282L475 174H670L884 174"/>
+                <circle class="packetDot" r="6"><animateMotion dur="4s" repeatCount="indefinite"><mpath href="#packetPath"/></animateMotion></circle>
+                <g class="networkNode" id="node-client" data-node="client" transform="translate(68 128)"><rect width="128" height="92" rx="12"/><circle class="nodeIcon" cx="64" cy="27" r="12"/><path class="nodeGlyph" d="M57 27h14M64 20v14"/><text class="nodeName" x="64" y="58">CLIENT</text><text class="nodeType" x="64" y="75">browser / device</text></g>
+                <g class="networkNode" id="node-access" data-node="access" transform="translate(282 128)"><rect width="128" height="92" rx="12"/><circle class="nodeIcon" cx="64" cy="27" r="12"/><path class="nodeGlyph" d="M56 27h16M64 19v16"/><text class="nodeName" x="64" y="58">ACCESS</text><text class="nodeType" x="64" y="75">Wi-Fi / switch</text></g>
+                <g class="networkNode" id="node-router" data-node="router" transform="translate(475 128)"><rect width="128" height="92" rx="12"/><circle class="nodeIcon" cx="64" cy="27" r="12"/><path class="nodeGlyph" d="M57 27h14m-4-4 4 4-4 4M71 22l-4 5 4 5"/><text class="nodeName" x="64" y="58">ROUTER</text><text class="nodeType" x="64" y="75">next-hop choice</text></g>
+                <g class="networkNode" id="node-firewall" data-node="firewall" transform="translate(670 128)"><rect width="128" height="92" rx="12"/><circle class="nodeIcon" cx="64" cy="27" r="12"/><path class="nodeGlyph" d="M64 18 73 22v7c0 6-5 9-9 11-4-2-9-5-9-11v-7z"/><text class="nodeName" x="64" y="58">POLICY</text><text class="nodeType" x="64" y="75">ACL / firewall</text></g>
+                <g class="networkNode" id="node-server" data-node="server" transform="translate(884 128)"><rect width="128" height="92" rx="12"/><circle class="nodeIcon" cx="64" cy="27" r="12"/><path class="nodeGlyph" d="M57 22h14v10H57zM59 25h2m3 0h5M59 29h2m3 0h5"/><text class="nodeName" x="64" y="58">SERVICE</text><text class="nodeType" x="64" y="75">application host</text></g>
+                <g class="networkNode secondaryNode" id="node-dns" data-node="dns" transform="translate(475 286)"><rect width="128" height="66" rx="12"/><circle class="nodeIcon" cx="64" cy="20" r="9"/><text class="nodeName" x="64" y="47">DNS RESOLVER</text></g>
+                <g class="networkNode secondaryNode" id="node-data" data-node="data" transform="translate(884 286)"><rect width="128" height="66" rx="12"/><circle class="nodeIcon" cx="64" cy="20" r="9"/><text class="nodeName" x="64" y="47">DATA STORE</text></g>
+                <text class="svgLabel" x="217" y="160">FRAME</text><text class="svgLabel" x="427" y="160">IP PACKET</text><text class="svgLabel" x="619" y="160">POLICY CHECK</text><text class="svgLabel" x="824" y="160">TCP / TLS</text>
+                <text class="svgTiny" x="74" y="374">SOURCE NETWORK</text><text class="svgTiny" x="887" y="374">DESTINATION NETWORK</text>
+              </svg>
+            </div>
+            <div class="diagramLegend"><span><i class="legendPacket"></i> packet in motion</span><span><i class="legendNode"></i> active device</span><span class="diagramCaption" id="diagramCaption">Follow the route from client to service.</span></div>
+          </section>
+          <div class="lessonColumns">
+            <article class="lessonCard" id="caption" aria-live="polite" aria-atomic="true"></article>
+            <aside class="routeCard" aria-labelledby="routeTitle">
+              <div class="routeCardHead"><span class="sectionNo">FIELD NOTES</span><span id="lessonTag" class="tagPill">FOUNDATIONS</span></div>
+              <h3 id="routeTitle">What to notice</h3>
+              <p id="lessonTakeaway">Every hop makes a decision using information available at its layer.</p>
+              <div class="commandBox"><div class="commandHead"><span>TRY IT IN A TERMINAL</span><button id="copyCommand" type="button" class="copyButton" aria-label="Copy command">COPY</button></div><code id="lessonCommand">traceroute example.com</code></div>
+              <a class="textLink" id="lessonReference" href="https://www.rfc-editor.org/rfc/rfc1122" target="_blank" rel="noreferrer">Open a related standard <span aria-hidden="true">↗</span></a>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section explorerSection" id="explorer" aria-labelledby="explorerTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">02</span> LAYER EXPLORER</p><h2 id="explorerTitle">Peel back <em>the protocol stack.</em></h2></div>
+        <div class="sectionIntro"><p>Select a layer to see the role it plays, the data unit it handles, and examples you already use.</p><span class="sourceNote">OSI IS A REFERENCE MODEL · TCP/IP IS THE INTERNET SUITE</span></div>
+      </div>
+      <div class="stackLab panel">
+        <div class="stackIntro"><div><span class="miniLabel">SELECT A LAYER</span><h3>Seven layers, one conversation.</h3></div><p>As data moves down the sender's stack, each layer adds the information needed by the layer below. The receiver works upward.</p></div>
+        <div class="layerPicker" id="layerButtons" role="tablist" aria-label="OSI layers"></div>
+        <div class="layerDetail" id="layerDetail" role="tabpanel" aria-live="polite"></div>
+        <div class="tcpMap"><div class="tcpMapHead"><span>OSI → TCP/IP MAPPING</span><span>COMMON FOUR-LAYER VIEW</span></div><div class="tcpMapRows" id="tcpMapRows"></div></div>
+      </div>
+    </section>
+
+    <section class="section addressingSection" id="addressing" aria-labelledby="addressingTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">03</span> ADDRESSING LAB</p><h2 id="addressingTitle">Make IP <em>make sense.</em></h2></div>
+        <div class="sectionIntro"><p>An address identifies an interface. A prefix tells you which bits describe its network. Try a subnet calculation below.</p><span class="sourceNote">CLIENT-SIDE CALCULATION · NO DATA SENT</span></div>
+      </div>
+      <div class="toolGrid subnetGrid">
+        <section class="toolCard subnetCard" aria-labelledby="subnetTitle">
+          <div class="toolCardHead"><div><span class="miniLabel">INTERACTIVE CALCULATOR</span><h3 id="subnetTitle">IPv4 subnet inspector</h3></div><span class="toolIcon" aria-hidden="true">/24</span></div>
+          <p class="toolLead">Enter an IPv4 address and prefix. The network boundary is computed locally in your browser.</p>
+          <form id="subnetForm" novalidate>
+            <label for="cidrInput">Address / prefix</label>
+            <div class="inputRow"><input id="cidrInput" name="cidr" type="text" value="192.168.10.44/24" inputmode="text" autocomplete="off" spellcheck="false" aria-describedby="subnetError"><button class="buttonPrimary smallButton" type="submit">Calculate <span aria-hidden="true">→</span></button></div>
+            <p class="formError" id="subnetError" role="alert"></p>
+          </form>
+          <div class="resultGrid" id="subnetResults" aria-live="polite"></div>
+          <p class="smallPrint">For /31, both addresses can be used on a point-to-point link (RFC 3021). A /32 identifies one address.</p>
+        </section>
+        <section class="toolCard ipConceptCard" aria-labelledby="ipConceptTitle">
+          <div class="miniLabel">THE ADDRESSING IDEA</div><h3 id="ipConceptTitle">Network bits. Host bits.</h3>
+          <p>An IPv4 address is 32 bits. A prefix such as <code>/24</code> marks the first 24 bits as the network part; the remaining 8 bits identify an address within that subnet.</p>
+          <div class="bitVisualizer" aria-label="Illustration of a /24 prefix: 24 network bits and 8 host bits">
+            <div class="bitBlock networkBits"><span>NETWORK · 24 BITS</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+            <div class="bitBlock hostBits"><span>HOST · 8 BITS</span><div><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div></div>
+          </div>
+          <div class="ipv6Callout"><span class="calloutMark">IPv6</span><p><strong>128-bit addresses.</strong> IPv6 expands the address space and uses hexadecimal groups, such as <code>2001:db8::1</code>. The <code>2001:db8::/32</code> block is reserved for documentation examples.</p></div>
+        </section>
+      </div>
+    </section>
+
+    <section class="section packetSection" id="packet-journey" aria-labelledby="packetTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">04</span> PACKET JOURNEY</p><h2 id="packetTitle">From name to <em>response.</em></h2></div>
+        <div class="sectionIntro"><p>Step through a simplified web request. The path changes by environment, but the layers explain what happens at each point.</p><span class="sourceNote">A TEACHING MODEL — NOT A PACKET CAPTURE</span></div>
+      </div>
+      <div class="journeyLab panel">
+        <div class="journeyTrack" id="journeyTrack" role="group" aria-label="Request journey steps"></div>
+        <div class="journeyDetail"><div class="journeyNumber" id="journeyNumber">01</div><div><span class="miniLabel" id="journeyLayer">APPLICATION</span><h3 id="journeyStepTitle">Resolve the name</h3><p id="journeyText"></p><span class="journeyData" id="journeyData"></span></div></div>
+        <div class="journeyControls"><button id="journeyPrev" type="button" class="buttonGhost" aria-label="Previous request step">← Previous</button><div class="journeyProgress" id="journeyProgress" aria-label="Journey progress"></div><button id="journeyNext" type="button" class="buttonPrimary smallButton">Next step →</button></div>
+      </div>
+    </section>
+
+    <section class="section protocolSection" id="protocols" aria-labelledby="protocolTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">05</span> PROTOCOL FIELD GUIDE</p><h2 id="protocolTitle">The languages <em>of the network.</em></h2></div>
+        <div class="sectionIntro"><p>Protocols define how systems format, exchange, and interpret messages. These examples span the stack.</p><span class="sourceNote">OPEN A CARD TO READ THE DETAIL</span></div>
+      </div>
+      <div class="protocolGrid">
+        <details class="protocolCard" open><summary><span class="protocolPort">53</span><span><b>DNS</b><small>NAME RESOLUTION</small></span><span class="protocolArrow">↗</span></summary><p>Maps domain names to resource records such as IP addresses. A resolver can answer from cache or query authoritative DNS. DNS commonly uses UDP, and also TCP when required; encrypted variants include DoT and DoH.</p><span class="protocolPill">APPLICATION</span></details>
+        <details class="protocolCard"><summary><span class="protocolPort">443</span><span><b>HTTPS</b><small>WEB + TLS</small></span><span class="protocolArrow">↗</span></summary><p>HTTP semantics protected by TLS. TLS authenticates the server (and optionally a client), negotiates cryptographic keys, and protects the connection's confidentiality and integrity.</p><span class="protocolPill">APPLICATION / SECURITY</span></details>
+        <details class="protocolCard"><summary><span class="protocolPort">TCP</span><span><b>TCP</b><small>RELIABLE BYTE STREAM</small></span><span class="protocolArrow">↗</span></summary><p>Provides an ordered byte stream with connection establishment, acknowledgements, retransmission and flow control. It does not preserve application message boundaries.</p><span class="protocolPill">TRANSPORT</span></details>
+        <details class="protocolCard"><summary><span class="protocolPort">UDP</span><span><b>UDP</b><small>DATAGRAM TRANSPORT</small></span><span class="protocolArrow">↗</span></summary><p>Provides a lightweight datagram service with ports and a checksum. UDP itself does not promise delivery, ordering, or congestion control; applications may add their own mechanisms.</p><span class="protocolPill">TRANSPORT</span></details>
+        <details class="protocolCard"><summary><span class="protocolPort">IP</span><span><b>IPv4 / IPv6</b><small>INTERNET LAYER</small></span><span class="protocolArrow">↗</span></summary><p>Addresses packets across interconnected networks. IP is best-effort: delivery and ordering are not guaranteed by IP itself. Routers forward packets toward a destination prefix.</p><span class="protocolPill">INTERNET</span></details>
+        <details class="protocolCard"><summary><span class="protocolPort">L2</span><span><b>Ethernet</b><small>LINK DELIVERY</small></span><span class="protocolArrow">↗</span></summary><p>Defines frame delivery on many wired local networks, including link-layer addresses and error detection. Switches learn source MAC addresses to forward frames within a LAN.</p><span class="protocolPill">LINK</span></details>
+      </div>
+    </section>
+
+    <section class="section topologySection" id="topologies" aria-labelledby="topologyTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">06</span> TOPOLOGY LAB</p><h2 id="topologyTitle">Change the shape. <em>Change the trade-offs.</em></h2></div>
+        <div class="sectionIntro"><p>A topology describes how nodes and links are arranged. Select a pattern to inspect its structure and failure characteristics.</p><span class="sourceNote">SELECT A TOPOLOGY TO REDRAW THE NETWORK</span></div>
+      </div>
+      <div class="topologyLab panel">
+        <div class="topologyChoices" id="topologyChoices" role="group" aria-label="Choose network topology"></div>
+        <div class="topologyWorkspace"><div class="topologyGraphic"><div class="topologyGraphicTop"><span id="topologyFigure">TOPOLOGY / STAR</span><span class="liveStatus"><i></i> LIVE DIAGRAM</span></div><svg id="topologySvg" viewBox="0 0 600 330" role="img" aria-label="Star network topology diagram"></svg><div class="topologyLegend"><span><i class="legendDevice"></i> endpoint</span><span><i class="legendHub"></i> central node</span><span><i class="legendLink"></i> link</span></div></div><aside class="topologyInfo"><span class="miniLabel" id="topologyType">CENTRALIZED</span><h3 id="topologyName">Star</h3><p id="topologyDescription"></p><div class="tradeoff"><span>ADVANTAGE</span><p id="topologyAdvantage"></p></div><div class="tradeoff caution"><span>WATCH OUT FOR</span><p id="topologyCaution"></p></div></aside></div>
+      </div>
+    </section>
+
+    <section class="section routingSection" id="routing-security" aria-labelledby="routingTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">07</span> ROUTING, CLOUD & SECURITY</p><h2 id="routingTitle">Reachability is a <em>chain of choices.</em></h2></div>
+        <div class="sectionIntro"><p>Forwarding decisions, network boundaries, and security policy all shape whether a connection succeeds.</p><span class="sourceNote">READ THE ROUTE · THEN READ THE POLICY</span></div>
+      </div>
+      <div class="conceptGrid">
+        <article class="conceptCard"><div class="conceptNumber">A</div><span class="miniLabel">ROUTING</span><h3>Find the next hop.</h3><p>A router compares a destination IP with its routing table and forwards the packet using the most specific matching route. The route may point to another router, a directly connected network, or a default gateway.</p><div class="codeSnippet"><span>$ ip route</span><code>default via 192.168.1.1 dev wlan0</code></div></article>
+        <article class="conceptCard"><div class="conceptNumber">B</div><span class="miniLabel">CLOUD NETWORKING</span><h3>Build a private network.</h3><p>A cloud VPC/VNet groups subnets, routes, gateways and policy. A subnet's route table determines where traffic can go; security groups or network rules filter permitted flows.</p><div class="chipRow"><span>VPC / VNet</span><span>SUBNET</span><span>ROUTE TABLE</span><span>GATEWAY</span></div></article>
+        <article class="conceptCard"><div class="conceptNumber">C</div><span class="miniLabel">SECURITY</span><h3>Allow only what is needed.</h3><p>Firewalls apply traffic policy. NAT translates addresses at a network boundary. TLS protects application connections. VLANs separate layer-2 broadcast domains. These tools have different roles; none replaces the others.</p><div class="chipRow"><span>ACL</span><span>TLS</span><span>NAT</span><span>VLAN</span></div></article>
+      </div>
+    </section>
+
+    <section class="section aiSection" id="aiops" aria-labelledby="aiTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">08</span> AI + NETWORK OPERATIONS</p><h2 id="aiTitle">Use signals to <em>ask better questions.</em></h2></div>
+        <div class="sectionIntro"><p>AI-assisted operations correlate telemetry, highlight anomalies, and help rank likely causes. A human still validates the evidence and owns the change.</p><span class="sourceNote">PRACTICE LAB · LOCAL RULE-BASED SIMULATION</span></div>
+      </div>
+      <div class="aiLab">
+        <div class="aiExplanation"><div class="aiOrb" aria-hidden="true"><span>AI</span><i></i><i></i><i></i></div><div><span class="miniLabel">NETWORK AIOPS</span><h3>From alert to hypothesis.</h3><p>Observability provides the evidence: flow records, logs, interface counters, DNS timings, latency, loss, and change history. AI can summarize and correlate those signals, but it cannot turn missing or biased telemetry into certainty.</p><div class="aiLoop"><span>OBSERVE</span><b>→</b><span>COMPARE</span><b>→</b><span>HYPOTHESIZE</span><b>→</b><span>VERIFY</span></div></div></div>
+        <div class="simulator" aria-labelledby="simulatorTitle">
+          <div class="simulatorHeader"><div><span class="miniLabel">GUIDED DIAGNOSIS</span><h3 id="simulatorTitle">Troubleshooting practice</h3></div><span class="demoBadge"><i></i> LOCAL SIMULATION</span></div>
+          <p class="simulatorIntro">Choose a symptom. The lab will show a transparent example diagnosis and the checks that would narrow it down.</p>
+          <label for="scenarioSelect">Scenario</label>
+          <div class="simulatorControls"><select id="scenarioSelect" name="scenario"></select><button class="buttonPrimary smallButton" id="runScenario" type="button">Run diagnosis <span aria-hidden="true">→</span></button></div>
+          <div class="diagnosisOutput" id="diagnosisOutput" aria-live="polite"><span class="diagnosisPlaceholder">Select a scenario and run the practice diagnosis.</span></div>
+          <button class="textButton" id="resetScenario" type="button">Reset practice</button>
+        </div>
+      </div>
+    </section>
+
+    <section class="section glossarySection" id="glossary" aria-labelledby="glossaryTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">09</span> NETWORK GLOSSARY</p><h2 id="glossaryTitle">A field guide to <em>the vocabulary.</em></h2></div>
+        <div class="sectionIntro"><p>Search the terms you met along the way. Open any result to read a compact definition.</p><span class="sourceNote" id="glossaryCount">20 TERMS</span></div>
+      </div>
+      <div class="glossaryPanel panel"><label class="searchBox" for="glossarySearch"><span aria-hidden="true">⌕</span><input id="glossarySearch" type="search" placeholder="Search address, DNS, gateway…" autocomplete="off"><kbd>/</kbd></label><div class="glossaryTerms" id="glossaryTerms"></div><p class="emptyState" id="glossaryEmpty" hidden>No matching terms. Try a protocol, device, or layer name.</p></div>
+    </section>
+
+    <section class="section quizSection" id="quiz" aria-labelledby="quizTitle">
+      <div class="sectionHead">
+        <div><p class="eyebrow"><span class="sectionNo">10</span> QUICK KNOWLEDGE CHECK</p><h2 id="quizTitle">Test the <em>mental model.</em></h2></div>
+        <div class="sectionIntro"><p>Use the concepts, not memorized slogans. Submit each answer to get feedback before moving on.</p><span class="sourceNote">6 QUESTIONS · REPLAY ANYTIME</span></div>
+      </div>
+      <div class="quizPanel panel" id="quizPanel"><div class="quizMeta"><span id="quizCounter">QUESTION 1 / 6</span><span id="quizScore">SCORE 0</span></div><div class="quizProgress"><i id="quizProgressFill"></i></div><div id="quizQuestion" class="quizQuestion"></div><div id="quizFeedback" class="quizFeedback" aria-live="polite"></div><div class="quizActions"><button class="buttonGhost" id="quizReset" type="button">Restart quiz</button><button class="buttonPrimary smallButton" id="quizSubmit" type="button">Check answer</button><button class="buttonPrimary smallButton" id="quizNext" type="button" hidden>Next question →</button></div></div>
+    </section>
+  </main>
+
+  <footer class="siteFooter">
+    <div class="footerMain"><a class="brand footerBrand" href="#home"><img src="assets/logo.svg" width="34" height="34" alt=""><span class="brandText"><strong>NETWORK<span>LEARN-SIMPLE-WAY</span></strong><small>CREATED BY SHAHEBAZ</small></span></a><p>Clear paths through complex networks. Built for learning, exploration, and the next good question.</p><a class="backTop" href="#home">BACK TO TOP ↑</a></div>
+    <div class="footerBottom"><span>AN ORIGINAL EDUCATIONAL PROJECT · STATIC HTML / CSS / JS</span><div class="sourceLinks"><a href="https://www.rfc-editor.org/rfc/rfc1122" target="_blank" rel="noreferrer">RFC 1122</a><a href="https://www.rfc-editor.org/rfc/rfc8200" target="_blank" rel="noreferrer">IPv6 · RFC 8200</a><a href="https://www.rfc-editor.org/rfc/rfc9293" target="_blank" rel="noreferrer">TCP · RFC 9293</a><a href="https://www.rfc-editor.org/rfc/rfc1034" target="_blank" rel="noreferrer">DNS · RFC 1034</a><a href="https://learningnetwork.cisco.com/s/article/osi-model-reference-chart" target="_blank" rel="noreferrer">Cisco OSI model</a></div><span>CREATED BY SHAHEAZ</span></div>
+  </footer>
+</body>
+</html>
